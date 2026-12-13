@@ -29,8 +29,18 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Extrair projeto
-        run: unzip -q POP10-STRETCH-v2.0-CLOUD-BUILD.zip
+      - name: Corrigir caminhos para Android
+        working-directory: Pop10-Stretch
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const p = 'vite.config.ts';
+          let s = fs.readFileSync(p, 'utf8');
+          if (!s.includes("base: './'")) {
+            s = s.replace('return {', "return {\n    base: './',");
+          }
+          fs.writeFileSync(p, s);
+          NODE
 
       - name: Instalar dependencias
         working-directory: Pop10-Stretch
