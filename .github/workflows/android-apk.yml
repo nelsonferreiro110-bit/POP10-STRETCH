@@ -33,7 +33,7 @@ jobs:
 
       - name: Instalar dependências
         working-directory: Pop10-Stretch
-        run: npm install
+        run: run: npm install --legacy-peer-deps
 
       - name: Gerar aplicação
         working-directory: Pop10-Stretch
