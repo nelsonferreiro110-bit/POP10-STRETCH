@@ -1,10 +1,11 @@
 
-name: Build POP10 STRETCH APK
+name: POP10 STRETCH APK
 
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches:
+      - main
 
 permissions:
   contents: read
@@ -17,7 +18,7 @@ jobs:
       - name: Obter projeto
         uses: actions/checkout@v4
 
-      - name: Configurar Node.js
+      - name: Configurar Node
         uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -28,14 +29,14 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Extrair projeto ZIP
+      - name: Extrair ZIP
         run: unzip -q POP10-STRETCH-v2.0-CLOUD-BUILD.zip
 
-      - name: Instalar dependências
+      - name: Instalar dependencias
         working-directory: Pop10-Stretch
-        run: run: npm install --legacy-peer-deps
+        run: npm install --legacy-peer-deps
 
-      - name: Gerar aplicação
+      - name: Gerar aplicacao
         working-directory: Pop10-Stretch
         run: npm run build
 
@@ -54,8 +55,7 @@ jobs:
       - name: Guardar APK
         uses: actions/upload-artifact@v4
         with:
-          name: POP10-STRETCH-debug-APK
+          name: POP10-STRETCH-APK
           path: Pop10-Stretch/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
-          retention-days: 7
           
