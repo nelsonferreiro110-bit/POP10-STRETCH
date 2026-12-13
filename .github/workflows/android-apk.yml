@@ -29,7 +29,7 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Extrair ZIP
+      - name: Extrair projeto
         run: unzip -q POP10-STRETCH-v2.0-CLOUD-BUILD.zip
 
       - name: Instalar dependencias
@@ -44,25 +44,7 @@ jobs:
         working-directory: Pop10-Stretch
         run: |
           rm -f capacitor.config.ts
-          cat > capacitor.config.json <<'EOF'
-          {
-            "appId": "com.mendes.pop10stretch",
-            "appName": "POP10 STRETCH",
-            "webDir": "dist"
-          }
-          EOF
-
-            - name: Preparar configuracao Capacitor
-        working-directory: Pop10-Stretch
-        run: |
-          rm -f capacitor.config.ts
-          cat > capacitor.config.json <<'EOF'
-          {
-            "appId": "com.mendes.pop10stretch",
-            "appName": "POP10 STRETCH",
-            "webDir": "dist"
-          }
-          EOF
+          printf '%s\n' '{"appId":"com.mendes.pop10stretch","appName":"POP10 STRETCH","webDir":"dist"}' > capacitor.config.json
 
       - name: Criar Android
         working-directory: Pop10-Stretch
