@@ -40,6 +40,18 @@ jobs:
         working-directory: Pop10-Stretch
         run: npm run build
 
+      - name: Preparar configuracao Capacitor
+        working-directory: Pop10-Stretch
+        run: |
+          rm -f capacitor.config.ts
+          cat > capacitor.config.json <<'EOF'
+          {
+            "appId": "com.mendes.pop10stretch",
+            "appName": "POP10 STRETCH",
+            "webDir": "dist"
+          }
+          EOF
+
             - name: Preparar configuracao Capacitor
         working-directory: Pop10-Stretch
         run: |
