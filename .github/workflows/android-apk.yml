@@ -28,7 +28,7 @@ jobs:
           java-version: '21'
 
       - name: Extrair projeto 2.1
-        run: unzip -q POP10-STRETCH-v2.1-CLOUD-BUILD.zip
+        run: unzip -q POP10-STRETCH-v2.1.1-CORRIGIDO.zip
 
       - name: Instalar dependencias
         working-directory: Pop10-Stretch
